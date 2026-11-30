@@ -79,6 +79,11 @@ PAGES = {
         "description": "The original Mary's Pizza and Pasta on Connetquot Avenue in Islip Terrace, NY: family dining, Chicken and Seafood Nights, a private room for parties, takeout and delivery. Hours, menus and directions.",
         "css": ["location.css"],
     },
+    "farmingdale": {
+        "title": "Farmingdale | Mary's Pizza and Pasta",
+        "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: family dinners with wine by the glass or bottle, Chicken and Seafood Nights with $34 bottles, a private room for parties, takeout and delivery. Hours, menus and directions.",
+        "css": ["location.css"],
+    },
     "404": {
         "title": "Page Not Found | Mary's Pizza and Pasta",
         "description": "This page couldn't be found. Find the menu, locations and hours for Mary's Pizza and Pasta in Speonk, Islip Terrace and Farmingdale.",

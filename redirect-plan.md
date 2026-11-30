@@ -33,7 +33,7 @@ Order Now                     HungerRush (external, unchanged)
 
 ## Redirect table
 
-**Location pages:** `/speonk/` and `/islip-terrace/` are built (Islip Terrace still has photo placeholders). `/farmingdale/` will be built before cutover; its rules already point at it, so don't switch the domain until it exists.
+**Location pages:** all three are built (`/speonk/`, `/islip-terrace/`, `/farmingdale/`); Islip Terrace and Farmingdale still have photo placeholders. Every redirect target now exists.
 
 ### Location pages (top priority: most likely what Google Business Profile and other listings link to)
 
