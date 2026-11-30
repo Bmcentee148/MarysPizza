@@ -81,7 +81,7 @@ PAGES = {
     },
     "farmingdale": {
         "title": "Farmingdale | Mary's Pizza and Pasta",
-        "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: a cozy, dark-wood dining room with family-size booths, beer and wine, Chicken and Seafood Nights, takeout and delivery. Hours, menus and directions.",
+        "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: family dinners, Chicken and Seafood Nights with $34 bottles of wine, a private room for parties, beer and wine, takeout and delivery. Hours, menus and directions.",
         "css": ["location.css"],
     },
     "404": {
