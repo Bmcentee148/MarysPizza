@@ -32,7 +32,7 @@ TEXT = {
 
 # Pages that are linked to but not built yet (e.g. "/about/"). Links to these
 # don't fail the build. Keep empty unless you're adding a page in stages.
-PLANNED = {"/farmingdale/"}
+PLANNED = set()
 
 TOKEN_RE = re.compile(r"__[A-Z0-9]+(?:_[A-Z0-9]+)*__")
 
