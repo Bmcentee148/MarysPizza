@@ -81,7 +81,7 @@ PAGES = {
     },
     "farmingdale": {
         "title": "Farmingdale | Mary's Pizza and Pasta",
-        "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: family dinners with wine by the glass or bottle, Chicken and Seafood Nights with $34 bottles, a private room for parties, takeout and delivery. Hours, menus and directions.",
+        "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: family dinners, wine by the bottle, Chicken and Seafood Nights and a private room for parties.",
         "css": ["location.css"],
     },
     "404": {
