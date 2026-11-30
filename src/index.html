@@ -53,6 +53,7 @@
   .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
   .eyebrow.center::after{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
   .eyebrow.center{justify-content:center}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* buttons */
   .btn{
@@ -193,7 +194,7 @@
   .sec-head h2{font-weight:800;font-size:clamp(2rem,4.4vw,3rem);line-height:1.05;letter-spacing:-.01em;margin:14px 0 0}
   .sec-head p{color:var(--ink-2);font-size:1.06rem;margin-top:14px}
 
-  /* pillars */
+  /* store intros (homepage, under the photo strip) */
   /* photo strip */
   .photo-strip{padding:8px 0;background:var(--cream)}
   .photo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -201,12 +202,13 @@
   .photo-tile img{width:100%;height:100%;object-fit:cover;display:block}
   .photo-tile-sign{}
 
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
-  .pillar{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:30px 26px;box-shadow:0 2px 0 var(--line-2)}
-  .pillar .ico{width:46px;height:46px;border-radius:12px;background:rgba(208,8,30,.1);display:grid;place-items:center;color:var(--red);margin-bottom:16px}
-  .pillar .ico svg{width:24px;height:24px}
-  .pillar h3{font-weight:700;font-size:1.32rem;margin-bottom:6px}
-  .pillar p{color:var(--ink-2);font-size:.98rem}
+  .store-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+  .store-intro{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:30px 26px;box-shadow:0 1px 2px rgba(23,19,15,.06),0 16px 36px -20px rgba(23,19,15,.35);transition:border-color .2s,transform .2s,box-shadow .2s}
+  .store-intro:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 1px 2px rgba(23,19,15,.06),0 24px 46px -22px rgba(23,19,15,.42)}
+  .store-intro h3{font-weight:700;font-size:1.32rem;margin:12px 0 8px}
+  .store-intro p{color:var(--ink-2);font-size:.98rem;flex:1}
+  .store-intro .more{margin-top:18px;color:var(--red);font-weight:700;font-size:.95rem}
+  .store-intro:hover .more{text-decoration:underline;text-underline-offset:3px}
 
   /* menu */
   .menu-section{background:var(--cream-2)}
@@ -409,7 +411,7 @@
     .hero .eyebrow{justify-content:center}
     .hero p.lead{margin-left:auto;margin-right:auto}
     .hero-cta,.hero-meta{justify-content:center}
-    .pillars{grid-template-columns:1fr}
+    .store-intros{grid-template-columns:1fr}
     .loc-grid{grid-template-columns:1fr}
     .menu-cards{grid-template-columns:1fr}
     .feature,.story,.form-wrap,.visit-grid{grid-template-columns:1fr}
@@ -626,25 +628,29 @@
 
 <div class="ribbon" aria-hidden="true"></div>
 
-<!-- PILLARS -->
+<!-- STORE INTROS: what sets each location apart, linking to its page -->
 <section class="section tight">
   <div class="wrap">
-    <div class="pillars">
-      <div class="pillar reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
-        <h3>Fired to order</h3>
-        <p>Every pie is stretched by hand and finished in the oven when you order it — never sitting under a heat lamp.</p>
-      </div>
-      <div class="pillar reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c0 1-1 1-1 2s1 1 1 2"/><path d="M13 4c0 1-1 1-1 2s1 1 1 2"/><path d="M2 8h2M20 8h2"/><path d="M5 10h14"/><path d="M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6"/></svg></div>
-        <h3>Sauces they talk about</h3>
-        <p>Marinara and vodka sauce simmered low and slow — made the same way, every single day.</p>
-      </div>
-      <div class="pillar reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M6 11v8M18 11v8M3 19h18"/></svg></div>
-        <h3>We cater your day</h3>
-        <p>Trays for the office, the team, or the whole family — plus private events in-house. We handle the food, you bring the crowd.</p>
-      </div>
+    <h2 class="sr-only">What makes each Mary's different</h2>
+    <div class="store-intros">
+      <a class="store-intro reveal" href="/speonk/">
+        <span class="eyebrow">Speonk</span>
+        <h3>The Olde Speonk Inn</h3>
+        <p>Dinner and drinks inside the old inn on Montauk Highway. Pull up a stool at the bar, take a table on the patio, or book the private room for an afternoon party.</p>
+        <span class="more">Visit Speonk &rarr;</span>
+      </a>
+      <a class="store-intro reveal" href="/islip-terrace/">
+        <span class="eyebrow">Islip Terrace</span>
+        <h3>The Original</h3>
+        <p>Where Mary's began. A dining room built for family dinners, a private room for parties, and Chicken and Seafood Nights the regulars plan their week around.</p>
+        <span class="more">Visit Islip Terrace &rarr;</span>
+      </a>
+      <a class="store-intro reveal" href="/farmingdale/">
+        <span class="eyebrow">Farmingdale</span>
+        <h3>Dinner on Main Street</h3>
+        <p>Pasta to pass around, wine and beer for the table, and a private room for when the whole family comes along. Family dinner the way it should be, in South Farmingdale.</p>
+        <span class="more">Visit Farmingdale &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
