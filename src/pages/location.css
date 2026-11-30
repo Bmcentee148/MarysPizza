@@ -30,6 +30,7 @@
   .lp-features li{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column}
   .lp-features b{font-family:"Archivo";font-weight:800}
   .lp-features span{color:var(--ink-3);font-size:.92rem}
+  .lp-features span a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
   .lp-photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   /* "Photo coming soon" placeholders, sized like the photos they stand in for */
