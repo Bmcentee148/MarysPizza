@@ -27,13 +27,13 @@ PAGES = {
         "css": ["menu.css"],
     },
     "takeout-menu-farmingdale-islip": {
-        "title": "Takeout Menu — Farmingdale &amp; Islip Terrace | Mary's Pizza and Pasta",
+        "title": "Takeout Menu — Farmingdale &amp; Islip Terrace | Mary's Pizza",
         "description": "Full takeout menu for Mary's Pizza and Pasta in Farmingdale and Islip Terrace, NY — pizza, pasta, heroes, wings, entrees, and more.",
         "css": ["menu.css"],
     },
     "dine-in-menu-speonk": {
         "title": "Dine-In Menu — Speonk | Mary's Pizza and Pasta",
-        "description": "Dine-in menu for Mary's Pizza and Pasta at the Olde Speonk Inn — pasta, chicken, steak and seafood entrées, flatbreads, signature cocktails, draft beer and a full wine list.",
+        "description": "Dine-in menu at Mary's at the Olde Speonk Inn: pasta, chicken, steak and seafood entrées, flatbreads, signature cocktails, draft beer and a full wine list.",
         "css": ["menu.css"],
     },
     "dine-in-menu-farmingdale": {
@@ -47,8 +47,8 @@ PAGES = {
         "css": ["menu.css"],
     },
     "catering-menu": {
-        "title": "Catering Menu — Mary's Pizza and Pasta | Speonk, Islip Terrace &amp; Farmingdale",
-        "description": "Catering menu for Mary's Pizza and Pasta — platters, packages, entrees, and party heroes for offices, parties, and events. Serving Speonk, Islip Terrace, and Farmingdale, NY.",
+        "title": "Catering Menu | Mary's Pizza and Pasta",
+        "description": "Catering from Mary's Pizza and Pasta: platters, packages, entrées and party heroes for offices, parties and events in Speonk, Islip Terrace and Farmingdale.",
         "og_image": "catering.jpg",
         "css": ["menu.css"],
     },
@@ -65,19 +65,19 @@ PAGES = {
     },
     "promotions": {
         "title": "Promotions | Mary's Pizza and Pasta",
-        "description": "Current specials and seasonal deals at Mary's Pizza and Pasta in Speonk, Islip Terrace and Farmingdale: gift card sales, holiday catering packages and more.",
+        "description": "Current specials at Mary's Pizza and Pasta: catering packages, game-day deals, and Chicken and Seafood Nights at our Islip Terrace and Farmingdale locations.",
         "css": ["promotions.css"],
         "js": ["promotions.js"],
     },
     "speonk": {
-        "title": "Speonk Pizza &amp; Italian Restaurant | Mary's at the Olde Speonk Inn",
-        "description": "Mary's Pizza and Pasta in Speonk, NY: hand-tossed pizza, pasta and a full bar at the Olde Speonk Inn, 190 Montauk Highway. Dine-in, takeout, catering and a private party room. (631) 801-6600.",
+        "title": "Speonk | Mary's Pizza and Pasta",
+        "description": "Mary's Pizza and Pasta at the Olde Speonk Inn, 190 Montauk Highway: pizza, pasta and a full bar. Dine-in, takeout, catering and a private party room.",
         "og_image": "speonk.jpg",
         "css": ["location.css"],
     },
     "islip-terrace": {
-        "title": "Islip Terrace | Mary's Pizza and Pasta — the Original Mary's",
-        "description": "The original Mary's Pizza and Pasta on Connetquot Avenue in Islip Terrace, NY: family dining, Chicken and Seafood Nights, a private room for parties, takeout and delivery. Hours, menus and directions.",
+        "title": "Islip Terrace | Mary's Pizza and Pasta",
+        "description": "The original Mary's Pizza and Pasta, on Connetquot Avenue in Islip Terrace, NY: family dining, Chicken and Seafood Nights, a private party room and delivery.",
         "og_image": "islip-terrace.jpg",
         "css": ["location.css"],
     },
