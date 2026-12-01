@@ -4,7 +4,7 @@ Steps for when the production domain moves from the old WordPress site to this r
 
 ## Before the switch
 
-- [ ] **robots.txt**: add one to the build (`src/assets/` is copied to `dist/`, or write it from `build.py`) with a `Sitemap: https://maryspizzaandpasta.com/sitemap.xml` line. Without it, crawlers are allowed everywhere, which is fine, but the sitemap line helps.
+- [x] **robots.txt**: done. `build.py` writes `dist/robots.txt` (allow everything, plus the `Sitemap:` line built from the homepage canonical).
 - [ ] **Security headers**: `netlify.toml` has the redirects but no `[[headers]]` block. Add at least `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
 - [ ] **Analytics**: none is installed. Decide whether you want it (e.g. Google Analytics or Netlify Analytics) so traffic is measured from day one.
 - [ ] **Manual link check**: click the HungerRush order link and the Instagram link. They refused the audit's automated check (403 and 429), which is normal bot blocking but wasn't verified.

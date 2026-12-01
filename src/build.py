@@ -301,6 +301,18 @@ def write_sitemap(site_url, names):
     )
 
 
+def write_robots(site_url):
+    # Allow everything and point crawlers at the sitemap (the 404 page is kept out of search by its
+    # noindex tag, which crawlers can only see if robots.txt lets them fetch it).
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\n"
+        "Disallow:\n"
+        "\n"
+        f"Sitemap: {site_url.rstrip('/')}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+
 def fill_text(html):
     # longest token first, so a token that's a prefix of another can't clobber it
     for token in sorted(TEXT, key=len, reverse=True):
@@ -357,6 +369,8 @@ def build():
         print(f"  {str(out.relative_to(DIST.parent)):<46} {url_for(name):<34} {len(html.encode()) / 1024:6.1f} KB")
     write_sitemap(site_url, [n for n in pages if not PAGES.get(n, {}).get("noindex")])
     print("  dist/sitemap.xml")
+    write_robots(site_url)
+    print("  dist/robots.txt")
     for note in notes:
         print(f"NOTE: {note}")
     print(f"Built {len(pages)} pages into {DIST.relative_to(SRC.parent)}/")
