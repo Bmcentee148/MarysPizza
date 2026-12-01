@@ -2,6 +2,19 @@
   command = "cd src && python3 build.py"
   publish = "dist"
 
+# Security headers on every response. Kept above the redirects: build.py reads the
+# redirects by splitting this file on the redirect block headings, so a block after
+# the last redirect would be read as part of it. No Content-Security-Policy on purpose (the site needs
+# inline CSS/JS, Google Fonts, the Maps embeds and the Netlify form, and a mistake
+# breaks pages); Netlify adds Strict-Transport-Security itself on the HTTPS domain.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 # Old WordPress URLs -> pages on this site (301). The full crawl and the reasoning
 # for each target are in redirect-plan.md. Netlify matches a path with or without
 # its trailing slash. Pages that were never real content (the theme demo /home-2/,

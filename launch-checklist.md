@@ -5,12 +5,13 @@ Steps for when the production domain moves from the old WordPress site to this r
 ## Before the switch
 
 - [x] **robots.txt**: done. `build.py` writes `dist/robots.txt` (allow everything, plus the `Sitemap:` line built from the homepage canonical).
-- [ ] **Security headers**: `netlify.toml` has the redirects but no `[[headers]]` block. Add at least `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
+- [x] **Security headers**: done. `netlify.toml` sends `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` on every page (no CSP on purpose; Netlify adds HSTS itself).
 - [ ] **Analytics**: none is installed. Decide whether you want it (e.g. Google Analytics or Netlify Analytics) so traffic is measured from day one.
 - [ ] **Manual link check**: click the HungerRush order link and the Instagram link. They refused the audit's automated check (403 and 429), which is normal bot blocking but wasn't verified.
 
 ## Right after the switch
 
+- [ ] Security headers arrive: load any page, check the response headers in the browser's dev tools (Network tab), and confirm the location page maps, the contact form, Order Online and the OpenTable links still work.
 - [ ] HTTPS works and `http://` and `www.` redirect to `https://maryspizzaandpasta.com/`.
 - [ ] Spot-check a handful of the 49 old WordPress redirects (see `redirect-plan.md`), e.g. `/home-speonk/`, `/home-islip/`, `/home-farmingdale/`.
 - [ ] Submit `https://maryspizzaandpasta.com/sitemap.xml` in Google Search Console.
