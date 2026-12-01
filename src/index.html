@@ -566,6 +566,85 @@
 
 <main id="main">
 <span id="top"></span>
+<!-- Structured data: the brand plus all three stores. It lives inside <main>, not <head>, so it is on the
+     homepage only (<head> is shared by every page). The Google Business Profiles link here, so each store's
+     name, address, phone and hours must match its location card below and its location page's JSON-LD,
+     which uses the same @id. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "__SITE_URL__/#organization",
+      "name": "Mary's Pizza and Pasta",
+      "url": "__SITE_URL__/",
+      "logo": "__SITE_URL__/assets/images/logo.png",
+      "email": "somethingaboutmarys@gmail.com",
+      "sameAs": ["https://www.instagram.com/maryspizzapastany/", "https://www.facebook.com/maryspizzaandpasta"],
+      "subOrganization": [
+        {"@id": "__SITE_URL__/speonk/#restaurant"},
+        {"@id": "__SITE_URL__/islip-terrace/#restaurant"},
+        {"@id": "__SITE_URL__/farmingdale/#restaurant"}
+      ]
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "__SITE_URL__/speonk/#restaurant",
+      "name": "Mary's Pizza and Pasta - Speonk",
+      "alternateName": "Mary's at the Olde Speonk Inn",
+      "parentOrganization": {"@id": "__SITE_URL__/#organization"},
+      "url": "__SITE_URL__/speonk/",
+      "image": "__SITE_URL__/assets/images/gallery/restaurant/marys210902-29.webp",
+      "telephone": "+1-631-801-6600",
+      "servesCuisine": ["Pizza", "Italian"],
+      "menu": "__SITE_URL__/dine-in-menu-speonk/",
+      "acceptsReservations": "__RESERVE_SPEONK__",
+      "address": {"@type": "PostalAddress", "streetAddress": "190 Montauk Highway", "addressLocality": "Speonk", "addressRegion": "NY", "postalCode": "11972", "addressCountry": "US"},
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "23:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "21:00"}
+      ]
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "__SITE_URL__/islip-terrace/#restaurant",
+      "name": "Mary's Pizza and Pasta - Islip Terrace",
+      "parentOrganization": {"@id": "__SITE_URL__/#organization"},
+      "url": "__SITE_URL__/islip-terrace/",
+      "image": "__SITE_URL__/assets/images/locations/islip-terrace-storefront.webp",
+      "telephone": "+1-631-277-1590",
+      "servesCuisine": ["Pizza", "Italian"],
+      "menu": "__SITE_URL__/dine-in-menu-islip-terrace/",
+      "acceptsReservations": "__RESERVE_ISLIP__",
+      "address": {"@type": "PostalAddress", "streetAddress": "876 Connetquot Avenue", "addressLocality": "Islip Terrace", "addressRegion": "NY", "postalCode": "11752", "addressCountry": "US"},
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "21:30"}
+      ]
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "__SITE_URL__/farmingdale/#restaurant",
+      "name": "Mary's Pizza and Pasta - Farmingdale",
+      "parentOrganization": {"@id": "__SITE_URL__/#organization"},
+      "url": "__SITE_URL__/farmingdale/",
+      "image": "__SITE_URL__/assets/images/logo.png",
+      "telephone": "+1-516-586-5917",
+      "servesCuisine": ["Pizza", "Italian"],
+      "menu": "__SITE_URL__/dine-in-menu-farmingdale/",
+      "acceptsReservations": true,
+      "address": {"@type": "PostalAddress", "streetAddress": "611 Main Street", "addressLocality": "Farmingdale", "addressRegion": "NY", "postalCode": "11735", "addressCountry": "US"},
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "22:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "21:00"}
+      ]
+    }
+  ]
+}
+</script>
 
 <!-- HERO -->
 <section class="hero">
