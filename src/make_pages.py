@@ -19,6 +19,7 @@ SRC = Path(__file__).resolve().parent
 # content and the page is served at /<name>/.
 #   css: extra stylesheets from pages/, inlined at the end of the site <style>
 #   js:  extra scripts from pages/, inlined before </body>
+#   og_image: link preview image in assets/images/og/ (1200x630 JPG); default.jpg if left out
 PAGES = {
     "takeout-menu-speonk": {
         "title": "Takeout Menu — Speonk | Mary's Pizza and Pasta",
@@ -48,6 +49,7 @@ PAGES = {
     "catering-menu": {
         "title": "Catering Menu — Mary's Pizza and Pasta | Speonk, Islip Terrace &amp; Farmingdale",
         "description": "Catering menu for Mary's Pizza and Pasta — platters, packages, entrees, and party heroes for offices, parties, and events. Serving Speonk, Islip Terrace, and Farmingdale, NY.",
+        "og_image": "catering.jpg",
         "css": ["menu.css"],
     },
     "gallery": {
@@ -70,13 +72,13 @@ PAGES = {
     "speonk": {
         "title": "Speonk Pizza &amp; Italian Restaurant | Mary's at the Olde Speonk Inn",
         "description": "Mary's Pizza and Pasta in Speonk, NY: hand-tossed pizza, pasta and a full bar at the Olde Speonk Inn, 190 Montauk Highway. Dine-in, takeout, catering and a private party room. (631) 801-6600.",
+        "og_image": "speonk.jpg",
         "css": ["location.css"],
     },
-    # Served by Netlify for any URL that doesn't exist (dist/404.html). noindex: no
-    # canonical, a robots noindex tag, and left out of the sitemap.
     "islip-terrace": {
         "title": "Islip Terrace | Mary's Pizza and Pasta — the Original Mary's",
         "description": "The original Mary's Pizza and Pasta on Connetquot Avenue in Islip Terrace, NY: family dining, Chicken and Seafood Nights, a private room for parties, takeout and delivery. Hours, menus and directions.",
+        "og_image": "islip-terrace.jpg",
         "css": ["location.css"],
     },
     "farmingdale": {
@@ -84,6 +86,8 @@ PAGES = {
         "description": "Mary's Pizza and Pasta on Main Street in Farmingdale, NY: family dinners, wine by the bottle, Chicken and Seafood Nights and a private room for parties.",
         "css": ["location.css"],
     },
+    # Served by Netlify for any URL that doesn't exist (dist/404.html). noindex: no
+    # canonical, a robots noindex tag, and left out of the sitemap.
     "404": {
         "title": "Page Not Found | Mary's Pizza and Pasta",
         "description": "This page couldn't be found. Find the menu, locations and hours for Mary's Pizza and Pasta in Speonk, Islip Terrace and Farmingdale.",
@@ -137,6 +141,23 @@ def make_page(name, cfg, head, foot, home_canonical):
     else:
         page_head = must_replace(page_head, f'<link rel="canonical" href="{home_canonical}"',
                                  f'<link rel="canonical" href="{home_canonical}{name}/"', f"{name} canonical")
+
+    # Link preview tags: same title and description as the page, its own URL, and its og_image
+    # (a file in assets/images/og/) or the template's default.
+    home_og_title = between(head, '<meta property="og:title" content="', '"', "index.html og:title")
+    page_head = must_replace(page_head, f'<meta property="og:title" content="{home_og_title}"',
+                             f'<meta property="og:title" content="{cfg["title"]}"', f"{name} og:title")
+    home_og_desc = between(head, '<meta property="og:description" content="', '"', "index.html og:description")
+    page_head = must_replace(page_head, f'<meta property="og:description" content="{home_og_desc}"',
+                             f'<meta property="og:description" content="{cfg["description"]}"', f"{name} og:description")
+    if cfg.get("noindex"):
+        page_head = must_replace(page_head, '<meta property="og:url" content="__SITE_URL__/" />\n', "", f"{name} og:url")
+    else:
+        page_head = must_replace(page_head, '<meta property="og:url" content="__SITE_URL__/"',
+                                 f'<meta property="og:url" content="__SITE_URL__/{name}/"', f"{name} og:url")
+    if cfg.get("og_image"):
+        page_head = must_replace(page_head, '/assets/images/og/default.jpg"',
+                                 f'/assets/images/og/{cfg["og_image"]}"', f"{name} og:image")
 
     for css_file in cfg.get("css", []):
         css = (SRC / "pages" / css_file).read_text(encoding="utf-8")

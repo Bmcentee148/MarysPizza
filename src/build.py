@@ -45,6 +45,7 @@ class PageScan(HTMLParser):
         self.ids = set()
         self.refs = []        # (tag, attr, value, attrs-dict)
         self.canonicals = []
+        self.og = {}          # og:* meta property -> list of content values
         self.imgs_without_alt = []
         self.forms = []
         self.hidden_inputs = []
@@ -64,6 +65,8 @@ class PageScan(HTMLParser):
                 self.refs.append((tag, attr, a[attr], a))
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
+        if tag == "meta" and (a.get("property") or "").startswith("og:"):
+            self.og.setdefault(a["property"], []).append(a.get("content") or "")
         if tag == "img" and not a.get("alt"):
             self.imgs_without_alt.append(a.get("src"))
         if tag == "form":
@@ -132,6 +135,27 @@ def check_page(name, html, scans, site_url, errors, notes):
         expected = site_url.rstrip("/") + where
         if scan.canonicals != [expected]:
             err(f"canonical should be exactly [{expected!r}], found {scan.canonicals!r}")
+
+    # link preview tags: one of each, matching the page's title, description and canonical,
+    # and an og:image that is an absolute URL to a file in the build
+    og = {k: v[0] for k, v in scan.og.items() if len(v) == 1}
+    for k, v in scan.og.items():
+        if len(v) != 1:
+            err(f"expected exactly one {k}, found {len(v)}")
+    title = html.split("<title>", 1)[1].split("</title>", 1)[0] if "<title>" in html else None
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    import html as _html
+    if _html.unescape(title or "") != og.get("og:title"):
+        err(f"og:title {og.get('og:title')!r} should match the <title>")
+    if not desc or _html.unescape(desc.group(1)) != og.get("og:description"):
+        err("og:description should match the meta description")
+    if not PAGES.get(name, {}).get("noindex") and og.get("og:url") != site_url.rstrip("/") + where:
+        err(f"og:url should be {site_url.rstrip('/') + where!r}, found {og.get('og:url')!r}")
+    img = og.get("og:image", "")
+    if not img.startswith(site_url.rstrip("/") + "/assets/images/og/"):
+        err(f"og:image should be an absolute URL under /assets/images/og/, found {img!r}")
+    elif not exists_exact_case(DIST / img[len(site_url.rstrip("/")) + 1:]):
+        err(f"og:image file not found (check the name and capitalization): {img!r}")
 
     if scan.mains != 1:
         err(f"expected exactly one <main>, found {scan.mains}")
