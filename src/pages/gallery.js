@@ -18,12 +18,21 @@
 
   function show(i){
     current = (i + visible.length) % visible.length;
-    var tile = visible[current], thumb = tile.querySelector('img');
-    img.src = tile.getAttribute('href');
+    var tile = visible[current], thumb = tile.querySelector('img'), href = tile.getAttribute('href');
+    // The browser keeps showing the previous photo until the new one has downloaded, so hide the
+    // picture while it loads (the caption updates right away) instead of flashing the wrong photo.
+    if(img.getAttribute('src') !== href){
+      img.classList.add('is-loading');
+      img.src = href;
+    }
     img.alt = thumb.alt;
     cap.textContent = thumb.alt;
     count.textContent = (current + 1) + ' / ' + visible.length;
   }
+  function loaded(){ img.classList.remove('is-loading'); }
+  img.addEventListener('load', loaded);
+  img.addEventListener('error', loaded);
+
   function open(i){
     lastFocus = document.activeElement;
     show(i);
