@@ -264,14 +264,11 @@
   .feature .art::before{content:"";position:absolute;inset:0;
     background:radial-gradient(60% 60% at 50% 40%,rgba(208,8,30,.35),transparent 65%)}
   .feature.dark .art::before{background:radial-gradient(60% 60% at 50% 40%,rgba(208,8,30,.12),transparent 65%)}
-  .art-badge{position:relative;width:min(260px,60%);z-index:2}
-  .art-badge img{filter:drop-shadow(0 16px 26px rgba(23,19,15,.18))}
-  .art-tag{position:relative;z-index:2;margin-top:22px;font-family:"Archivo";font-style:italic;font-weight:600;font-size:1.4rem;color:var(--cream);text-align:center;max-width:22ch}
-  .feature.dark .art-tag{color:var(--ink)}
   /* photo version of the art panel: the image fills the panel */
   .feature .art.art-photo{padding:0;background:var(--ink)}
   .feature .art.art-photo::before{display:none}
   .art-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 62%}
+  #catering .art-photo img{object-position:85% 55%}
   .feature.reverse .copy{order:2}
   .feature.reverse .art{order:1}
 
@@ -735,9 +732,8 @@
         </ul>
         <a class="btn btn-red" href="/contact/?type=catering">Request a Catering Quote</a>
       </div>
-      <div class="art">
-        <div class="art-badge"><img src="/assets/images/logo.png" alt="Mary's Pizza and Pasta" /></div>
-        <p class="art-tag">Feed the room without lifting a finger.</p>
+      <div class="art art-photo">
+        <img src="/assets/images/catering-chafers.webp" alt="Catering trays in chafing racks with lit burners on a buffet table at an evening backyard party" width="1448" height="1086" loading="lazy" />
       </div>
     </div>
   </div>
