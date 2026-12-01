@@ -313,6 +313,8 @@ def build():
         shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(SRC / "assets", DIST / "assets")
+    # browsers and crawlers that skip the <link rel="icon"> tags ask for /favicon.ico at the root
+    shutil.copy2(SRC / "assets" / "icons" / "favicon.ico", DIST / "favicon.ico")
 
     generated = make_pages()
     sources = {"index": SRC / "index.html"}
