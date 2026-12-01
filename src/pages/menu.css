@@ -5,6 +5,10 @@
   .menu-hero .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.6em}
   .menu-hero .eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
   .menu-hero h1{font-weight:900;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1;margin:14px 0 0}
+  /* On the takeout and dine-in menus the eyebrow sits inside the h1 ("Takeout Menu Speonk"), so each page's
+     h1 is unique; these keep it looking the same as an eyebrow above a separate h1. */
+  .menu-hero h1:has(> .eyebrow){margin-top:0}
+  .menu-hero h1 .eyebrow{margin-bottom:14px;line-height:1.6;font-family:"Libre Franklin",system-ui,sans-serif}
   .menu-hero p{color:var(--ink-2);margin-top:14px;max-width:56ch;font-size:1.05rem}
   .loc-strip{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
   .loc-chip{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:16px 20px;flex:1;min-width:240px;display:flex;justify-content:space-between;align-items:center;gap:14px}
