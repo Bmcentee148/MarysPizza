@@ -7,6 +7,7 @@ dist/ is wiped and rebuilt every time; never edit it by hand. Netlify runs this
 same command on every push (see netlify.toml) and publishes dist/.
 Standard library only, no installs needed.
 """
+import os
 import re
 from datetime import date
 import shutil
@@ -117,7 +118,7 @@ def exists_exact_case(path):
     return cur.is_file()
 
 
-def check_page(name, html, scans, site_url, errors, notes):
+def check_page(name, html, scans, site_url, og_base, errors, notes):
     scan = scans[name]
     where = url_for(name)
 
@@ -149,12 +150,12 @@ def check_page(name, html, scans, site_url, errors, notes):
         err(f"og:title {og.get('og:title')!r} should match the <title>")
     if not desc or _html.unescape(desc.group(1)) != og.get("og:description"):
         err("og:description should match the meta description")
-    if not PAGES.get(name, {}).get("noindex") and og.get("og:url") != site_url.rstrip("/") + where:
-        err(f"og:url should be {site_url.rstrip('/') + where!r}, found {og.get('og:url')!r}")
+    if not PAGES.get(name, {}).get("noindex") and og.get("og:url") != og_base + where:
+        err(f"og:url should be {og_base + where!r}, found {og.get('og:url')!r}")
     img = og.get("og:image", "")
-    if not img.startswith(site_url.rstrip("/") + "/assets/images/og/"):
-        err(f"og:image should be an absolute URL under /assets/images/og/, found {img!r}")
-    elif not exists_exact_case(DIST / img[len(site_url.rstrip("/")) + 1:]):
+    if not img.startswith(og_base + "/assets/images/og/"):
+        err(f"og:image should be an absolute URL under {og_base}/assets/images/og/, found {img!r}")
+    elif not exists_exact_case(DIST / img[len(og_base) + 1:]):
         err(f"og:image file not found (check the name and capitalization): {img!r}")
 
     if scan.mains != 1:
@@ -337,6 +338,14 @@ def build():
     # __SITE_URL__ (e.g. in structured data) = the production domain from the homepage canonical
     site_url = between(pages["index"], '<link rel="canonical" href="', '"', "index.html canonical")
     pages = {name: html.replace("__SITE_URL__", site_url.rstrip("/")) for name, html in pages.items()}
+    # __OG_BASE__ (link preview og:url and og:image only) = the address the site is actually served at, so
+    # previews work before the domain points here. Netlify sets URL to the site's main address during
+    # its builds: the .netlify.app address now, the custom domain once it's added. Locally (no URL),
+    # it falls back to the production domain. Canonicals, sitemap and structured data keep __SITE_URL__.
+    og_base = os.environ.get("URL", "").rstrip("/")
+    if not og_base.startswith("https://"):
+        og_base = site_url.rstrip("/")
+    pages = {name: html.replace("__OG_BASE__", og_base) for name, html in pages.items()}
     scans = {}
     for name, html in pages.items():
         scans[name] = PageScan()
@@ -348,7 +357,7 @@ def build():
         if "TODO" in value:
             notes.append(f"TEXT {token} is still a TODO: {value!r}")
     for name, html in pages.items():
-        check_page(name, html, scans, site_url, errors, notes)
+        check_page(name, html, scans, site_url, og_base, errors, notes)
     check_site_rules(scans, errors)
     check_redirects(errors)
     check_promo_dates(pages, errors, notes)
@@ -373,6 +382,7 @@ def build():
     print("  dist/robots.txt")
     for note in notes:
         print(f"NOTE: {note}")
+    print(f"Link preview images served from {og_base}")
     print(f"Built {len(pages)} pages into {DIST.relative_to(SRC.parent)}/")
 
 

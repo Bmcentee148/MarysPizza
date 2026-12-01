@@ -15,6 +15,7 @@ Steps for when the production domain moves from the old WordPress site to this r
 - [ ] HTTPS works and `http://` and `www.` redirect to `https://maryspizzaandpasta.com/`.
 - [ ] Spot-check a handful of the 49 old WordPress redirects (see `redirect-plan.md`), e.g. `/home-speonk/`, `/home-islip/`, `/home-farmingdale/`.
 - [ ] Submit `https://maryspizzaandpasta.com/sitemap.xml` in Google Search Console.
+- [ ] Once the domain is the site's primary domain in Netlify, trigger a fresh deploy (Deploys → Trigger deploy), so the link preview tags (`og:url`, `og:image`) switch from the `.netlify.app` address to `https://maryspizzaandpasta.com`. The deploy log's "Link preview images served from …" line should show the real domain.
 - [ ] Run the homepage and a location page through Facebook's Sharing Debugger (developers.facebook.com/tools/debug) to check the link previews and clear any old WordPress preview Facebook has cached.
 - [ ] Paste the homepage and each location page into Google's Rich Results Test and confirm the brand and the three restaurants are read correctly.
 

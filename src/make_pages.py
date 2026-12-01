@@ -151,10 +151,10 @@ def make_page(name, cfg, head, foot, home_canonical):
     page_head = must_replace(page_head, f'<meta property="og:description" content="{home_og_desc}"',
                              f'<meta property="og:description" content="{cfg["description"]}"', f"{name} og:description")
     if cfg.get("noindex"):
-        page_head = must_replace(page_head, '<meta property="og:url" content="__SITE_URL__/" />\n', "", f"{name} og:url")
+        page_head = must_replace(page_head, '<meta property="og:url" content="__OG_BASE__/" />\n', "", f"{name} og:url")
     else:
-        page_head = must_replace(page_head, '<meta property="og:url" content="__SITE_URL__/"',
-                                 f'<meta property="og:url" content="__SITE_URL__/{name}/"', f"{name} og:url")
+        page_head = must_replace(page_head, '<meta property="og:url" content="__OG_BASE__/"',
+                                 f'<meta property="og:url" content="__OG_BASE__/{name}/"', f"{name} og:url")
     if cfg.get("og_image"):
         page_head = must_replace(page_head, '/assets/images/og/default.jpg"',
                                  f'/assets/images/og/{cfg["og_image"]}"', f"{name} og:image")
