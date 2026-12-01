@@ -27,7 +27,7 @@ PAGES = {
         "css": ["menu.css"],
     },
     "takeout-menu-farmingdale-islip": {
-        "title": "Takeout Menu — Farmingdale &amp; Islip Terrace | Mary's Pizza",
+        "title": "Takeout Menu — Farmingdale &amp; Islip Terrace | Mary's Pizza and Pasta",
         "description": "Full takeout menu for Mary's Pizza and Pasta in Farmingdale and Islip Terrace, NY — pizza, pasta, heroes, wings, entrees, and more.",
         "css": ["menu.css"],
     },
