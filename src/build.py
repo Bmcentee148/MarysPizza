@@ -64,6 +64,10 @@ class PageScan(HTMLParser):
         for attr in ("href", "src"):
             if a.get(attr) is not None:
                 self.refs.append((tag, attr, a[attr], a))
+        # srcset: "url 480w, url 800w" -> check every listed file, like src
+        for part in (a.get("srcset") or "").split(","):
+            if part.strip():
+                self.refs.append((tag, "srcset", part.split()[0], a))
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
         if tag == "meta" and (a.get("property") or "").startswith("og:"):
