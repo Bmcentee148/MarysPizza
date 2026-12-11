@@ -159,6 +159,11 @@ def make_page(name, cfg, head, foot, home_canonical):
         page_head = must_replace(page_head, '/assets/images/og/default.jpg"',
                                  f'/assets/images/og/{cfg["og_image"]}"', f"{name} og:image")
 
+    # the hero background preload is for the homepage only
+    page_head = must_replace(page_head,
+        '<link rel="preload" as="image" href="/assets/images/hero-bg.webp" type="image/webp" fetchpriority="high" />\n',
+        "", f"{name} hero preload")
+
     for css_file in cfg.get("css", []):
         css = (SRC / "pages" / css_file).read_text(encoding="utf-8")
         page_head = must_replace(page_head, "</style>", "\n" + css.rstrip() + "\n</style>", f"{name} css {css_file}")
