@@ -9,18 +9,24 @@ Steps for when the production domain moves from the old WordPress site to this r
 - [ ] **Analytics**: none is installed. Decide whether you want it (e.g. Google Analytics or Netlify Analytics) so traffic is measured from day one.
 - [ ] **Manual link check**: click the HungerRush order link and the Instagram link. They refused the audit's automated check (403 and 429), which is normal bot blocking but wasn't verified.
 - [ ] **Netlify Forms**: in the Netlify dashboard, make sure form detection is turned on (Forms; newer sites start with it off) and that a form named `inquiry` shows up after a deploy. Add an email notification (Forms → Form notifications → Email) so someone at Mary's gets each message; without it, submissions only sit in the dashboard. Send one test message.
-- [ ] **Ownership**: if the project is moving to the restaurant's own Netlify account, do the transfer first, so the domain, DNS and the fresh deploy below are set up in their account (then push a small change to confirm GitHub deploys still work).
+- [ ] **Ownership**: if the project is moving to the restaurant's own Netlify account, do the transfer first, so the domain, Netlify DNS and the fresh deploy below are all set up in their account (then push a small change to confirm GitHub deploys still work).
 - [ ] **Placeholders**: launching with the "Photo coming soon" blocks on Farmingdale (5) and Islip Terrace (4) is a deliberate choice; swap in photos when they arrive.
 
 ## The switch itself (domain and DNS)
 
-As of December 2026, `https://maryspizzaandpasta.com/` (no `www`) is the main address and `www.` and `http://` 301 to it. That matches the canonicals, sitemap, robots.txt and structured data, so keep it that way. The domain's DNS **and email** are hosted at pair.com (the old WordPress host): the MX record points to `mail1.g3.pair.com`, so there are probably `@maryspizzaandpasta.com` mailboxes there.
+Where things stand (checked December 2026):
+- `https://maryspizzaandpasta.com/` (no `www`) is the main address; `www.` and `http://` 301 to it. That matches the canonicals, sitemap, robots.txt and structured data, so keep the apex as the main address.
+- The domain is registered at **GoDaddy** (expires 2027-12-09; make sure auto-renew is on). Its nameservers point to **pair.com** (`dns4.pair.com`, `ns9.ns0.com`), the old WordPress host, and we don't have access to that DNS zone.
+- No `@maryspizzaandpasta.com` email is in use. The zone has only pair.com's default mail records (MX `mail1.g3.pair.com`, `mail.` and `autodiscover.` subdomains), so nothing needs carrying over. DNSSEC is off, so changing nameservers is safe.
 
-- [ ] In Netlify: Domain management → add `maryspizzaandpasta.com` as the **primary** domain (not `www`); Netlify adds `www.maryspizzaandpasta.com` as an alias that redirects to it.
-- [ ] At pair.com (keep DNS there, so email is untouched): point the apex `A` record and the `www` record at Netlify, using the exact values Netlify's domain setup screen shows. Change only those two; leave the MX and any other mail records alone.
-- [ ] A day before, if pair.com allows it, lower the TTL on those two records (e.g. to 300 seconds) so the switch, and a rollback if needed, takes effect within minutes.
+Plan: move DNS to Netlify by changing the nameservers at GoDaddy. pair.com isn't touched.
+
+- [ ] If the project is moving to the restaurant's Netlify account, transfer it **before** this step: the DNS zone is created in whichever team holds the project, and moving a DNS zone between teams later needs Netlify support.
+- [ ] In Netlify: Domain management → add `maryspizzaandpasta.com` and make it the **primary** domain (not `www`), then choose to set up **Netlify DNS**. Netlify lists four nameservers and adds `www` as an alias that redirects to the apex.
+- [ ] At GoDaddy: the domain's DNS → Nameservers → change → "I'll use my own nameservers", and enter Netlify's four exactly.
+- [ ] Wait. Nameserver changes can take a few hours (up to 48) to reach everyone; meanwhile some visitors still see the old WordPress site, which is fine.
 - [ ] Wait for Netlify to issue the HTTPS certificate (Domain management → HTTPS) before announcing anything.
-- [ ] **Don't cancel the pair.com account** until the mail setup is confirmed: cancelling hosting would likely take the email down with the old site. Send a test email to a `@maryspizzaandpasta.com` address after the switch.
+- [ ] Keep the pair.com account until the new site is confirmed live everywhere, then it can be cancelled (no email to lose). If `@maryspizzaandpasta.com` email is ever wanted later, add its records in Netlify DNS.
 
 ## Right after the switch
 
