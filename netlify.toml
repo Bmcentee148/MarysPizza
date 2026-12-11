@@ -22,6 +22,32 @@
 # they get the 404 page. build.py checks that every "to" is a page this site builds
 # (or a planned one) and that no "from" is a page that exists.
 
+# --- Other domains we own: send every address to the same path on the main domain ---
+# maryspizzany.com is a domain alias on the Netlify project. Without these rules Netlify
+# would serve a full duplicate of the site there (it only auto-redirects www <-> apex of
+# the primary domain). force = true so an existing page never wins; http and https each
+# need a rule. build.py checks these point at the primary domain (the homepage canonical).
+[[redirects]]
+  from = "https://maryspizzany.com/*"
+  to = "https://maryspizzaandpasta.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://maryspizzany.com/*"
+  to = "https://maryspizzaandpasta.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.maryspizzany.com/*"
+  to = "https://maryspizzaandpasta.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://www.maryspizzany.com/*"
+  to = "https://maryspizzaandpasta.com/:splat"
+  status = 301
+  force = true
+
 # --- Location pages (old store homepages and About Us pages) ---
 [[redirects]]
   from = "/home-speonk/"

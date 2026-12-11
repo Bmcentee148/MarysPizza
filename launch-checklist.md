@@ -26,7 +26,19 @@ Plan: move DNS to Netlify by changing the nameservers at GoDaddy. pair.com isn't
 - [ ] At GoDaddy: the domain's DNS → Nameservers → change → "I'll use my own nameservers", and enter Netlify's four exactly.
 - [ ] Wait. Nameserver changes can take a few hours (up to 48) to reach everyone; meanwhile some visitors still see the old WordPress site, which is fine.
 - [ ] Wait for Netlify to issue the HTTPS certificate (Domain management → HTTPS) before announcing anything.
-- [ ] Keep the pair.com account until the new site is confirmed live everywhere, then it can be cancelled (no email to lose). If `@maryspizzaandpasta.com` email is ever wanted later, add its records in Netlify DNS.
+- [ ] Keep the pair.com account until the new site is confirmed live everywhere **and** `maryspizzany.com` has moved to Netlify (see below), then it can be cancelled (no email to lose). If `@maryspizzaandpasta.com` email is ever wanted later, add its records in Netlify DNS.
+
+## Second domain: maryspizzany.com
+
+Also registered at GoDaddy (expires 2027-04-25; make sure auto-renew is on), but its DNS and the server doing its redirect are at **pair.com** (nameservers `dns3.pair.com`, `ns8.ns0.com`). Today only its homepage redirects; deeper addresses like `maryspizzany.com/speonk/` return a server error (500). Cancelling pair.com would break it entirely, so move it to Netlify first. `netlify.toml` already has the rules: every `maryspizzany.com` and `www.maryspizzany.com` address (http and https) 301s to the same path on `maryspizzaandpasta.com`. They do nothing until the domain points at Netlify, so they're safe to deploy first.
+
+- [ ] Deploy the commit with the `maryspizzany.com` rules (merge to `main`).
+- [ ] In Netlify: Domain management → **Add domain alias** → `maryspizzany.com`, and again for `www.maryspizzany.com`. Don't make either primary. Without the rules, Netlify would serve a full duplicate of the site on an alias.
+- [ ] Set up Netlify DNS for `maryspizzany.com` (team **Domains** → the domain → its name servers; they may differ from the main domain's set).
+- [ ] At GoDaddy: `maryspizzany.com` → Nameservers → "I'll use my own nameservers" → enter the four Netlify shows for this domain. DNSSEC is off, and its pair.com mail records aren't used.
+- [ ] Wait for the HTTPS certificate to cover the alias (Domain management → HTTPS; use "Renew certificate" if the alias isn't listed after DNS has moved).
+- [ ] Check `https://maryspizzany.com/`, `http://www.maryspizzany.com/` and `https://maryspizzany.com/speonk/` each land on the matching `maryspizzaandpasta.com` page.
+- [ ] Only then cancel the pair.com account.
 
 ## Right after the switch
 

@@ -239,7 +239,7 @@ def check_site_rules(scans, errors):
             errors.append(f'/contact/: Netlify form {f.get("name")!r} needs <input type="hidden" name="form-name" value="{f.get("name")}">')
 
 
-def check_redirects(errors):
+def check_redirects(errors, site_url):
     """netlify.toml redirects (old WordPress URLs): every target must be a page this
     site builds or a PLANNED one, and no source may be a page that exists (Netlify
     serves an existing file instead of redirecting). Parsed with a regex rather than
@@ -257,6 +257,14 @@ def check_redirects(errors):
         if src in seen:
             errors.append(f"netlify.toml: {src} is redirected twice")
         seen.add(src)
+        if src.startswith(("http://", "https://")):
+            # whole-domain rule for another domain we own: must forward every path to the
+            # same path on the primary domain, and be forced so a real page can't answer instead
+            if dst != site_url.rstrip("/") + "/:splat" or not src.endswith("/*"):
+                errors.append(f"netlify.toml: {src} -> {dst}: a domain rule should be <domain>/* -> {site_url.rstrip('/')}/:splat")
+            if not re.search(r'^\s*force\s*=\s*true', block, re.M):
+                errors.append(f"netlify.toml: {src}: a domain rule needs force = true")
+            continue
         if src.rstrip("/") + "/" in built:
             errors.append(f"netlify.toml: {src} is a page on this site, so Netlify would never redirect it")
         path = urlsplit(dst).path
@@ -363,7 +371,7 @@ def build():
     for name, html in pages.items():
         check_page(name, html, scans, site_url, og_base, errors, notes)
     check_site_rules(scans, errors)
-    check_redirects(errors)
+    check_redirects(errors, site_url)
     check_promo_dates(pages, errors, notes)
     for name, html in pages.items():  # location pages waiting on real photos
         n = len(re.findall(r'class="lp-ph[" ]', html))
