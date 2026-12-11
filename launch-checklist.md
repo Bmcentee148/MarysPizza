@@ -10,7 +10,7 @@ Steps for when the production domain moves from the old WordPress site to this r
 - [ ] **Manual link check**: click the HungerRush order link and the Instagram link. They refused the audit's automated check (403 and 429), which is normal bot blocking but wasn't verified.
 - [ ] **Netlify Forms**: in the Netlify dashboard, make sure form detection is turned on (Forms; newer sites start with it off) and that a form named `inquiry` shows up after a deploy. Add an email notification (Forms → Form notifications → Email) so someone at Mary's gets each message; without it, submissions only sit in the dashboard. Send one test message.
 - [ ] **Ownership**: if the project is moving to the restaurant's own Netlify account, do the transfer first, so the domain, Netlify DNS and the fresh deploy below are all set up in their account (then push a small change to confirm GitHub deploys still work).
-- [ ] **Placeholders**: launching with the "Photo coming soon" blocks on Farmingdale (5) and Islip Terrace (4) is a deliberate choice; swap in photos when they arrive.
+- [x] **Placeholders**: replaced. Islip Terrace's and Farmingdale's photo strips use food photos from the gallery, and Farmingdale's hero is an emblem card; swap in real store photos when they arrive.
 
 ## The switch itself (domain and DNS)
 
